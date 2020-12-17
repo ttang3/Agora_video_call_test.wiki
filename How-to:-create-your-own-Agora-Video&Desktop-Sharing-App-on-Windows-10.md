@@ -17,8 +17,8 @@ You can find [My Demo App](https://github.com/ttang3/Agora_video_call_test/blob/
 ## Overview
 1. [Set Up New Project](#SetUpNewProject)
 2. [Download Agora Video Windows SDK](#download)
-3. ]Implement Video&Desktop Sharing Call Functionality](#implement)
-4. ]Build and Test](#build)
+3. [Implement Video&Desktop Sharing Call Functionality](#implement)
+4. [Build and Test](#build)
 
 ## Set Up New Project <a name="SetUpNewProject"></a>
 To start, let’s open Visual Studio 2019 and create a new blank project.
@@ -51,11 +51,11 @@ Following features are supported:
 7. Search and Ping are for custom REST API call for test purpose, to be explained later.
 
 ### Handling in OnInitDialog()
-1. Initialize Agora Rtc Engine
-2. Implement RtcEngineEventHandler, which contains a number of call back functions required by Agora RTC Engine
-3. Setup local video Canvas
+1. [Initialize Agora Rtc Engine](#rtc)
+2. [Implement RtcEngineEventHandler](#event)
+3. [Setup local video Canvas](#local)
 
-#### Initialize Agora Rtc Engine
+#### Initialize Agora Rtc Engine<a name="rtc"></a>
 ```
 m_lpAgoraEngine = (IRtcEngine *)createAgoraRtcEngine(); 
 
@@ -71,7 +71,7 @@ m_lpAgoraEngine->initialize(ctx);
 lpAppId is Agora App ID, can read it from ini file, or set in the project resource file.
 What is m_EngineEventHandler? That is event handler to handle events emitted by RTC Engine. 
 
-#### Implement RtcEngineEventHandler
+#### Implement RtcEngineEventHandler<a name="event"></a>
 ```
 	virtual void onJoinChannelSuccess(const char* channel, uid_t uid, int elapsed);
 	virtual void onRejoinChannelSuccess(const char* channel, uid_t uid, int elapsed);
@@ -123,7 +123,7 @@ LRESULT CAgoraVideoCallTestDlg::OnFirstRemoteVideoDecoded(WPARAM wParam, LPARAM 
 
 ```
 
-#### Setup local video Canvas
+#### Setup local video Canvas<a name="local"></a>
 
 ```
 
