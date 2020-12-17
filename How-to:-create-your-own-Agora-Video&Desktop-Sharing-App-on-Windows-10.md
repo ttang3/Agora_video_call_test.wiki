@@ -3,7 +3,7 @@ Have you ever considered creating a real-time communications application similar
 
 There’s usually a steep learning curve in implementing real-time video communication, which can discourage many developers. Thankfully, the [Agora.io SDK](https://docs.agora.io/en/Agora%20Platform/downloads) is a great and easy solution for this!
 
-In this guide, we’ll walk through all the steps you need to build a social media application on Windows that supports video and Desktop Sharing communication from scratch.
+In this guide, we’ll walk through all the steps you need to build a zoom like application on Windows 10 that supports video and Desktop Sharing communication from scratch.
 
 ## Prerequisites
 1. A basic understanding of Windows C/C++ and UI programming.
