@@ -1,4 +1,4 @@
-# How to: create your own Agora Video and Desktop Sharing App on Windows 10
+
 Have you ever considered creating a real-time communications application similar to Zoom?
 
 There’s usually a steep learning curve in implementing real-time video communication, which can discourage many developers. Thankfully, the [Agora.io SDK](https://docs.agora.io/en/Agora%20Platform/downloads) is a great and easy solution for this!
