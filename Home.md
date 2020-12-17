@@ -17,8 +17,8 @@ You can find [My Demo App](https://github.com/ttang3/Agora_video_call_test/blob/
 ## Overview
 1. [Set Up New Project](#SetUpNewProject)
 2. Download Agora Video Windows SDK
-3. Implement Video Device Check Functionality
-4. Implement Video Call Functionality
+3. Implement Video Call Functionality
+4. Implement Video Device Check Functionality
 5. Implement Desktop Sharing Functionality
 
 ## Set Up New Project <a name="SetUpNewProject"></a>
@@ -32,5 +32,10 @@ Assuming your project is created under C:/Agora_video_call_test/video_call
 ## Download Agora Video Windows SDK
    1. Download Agora Video Windows SDK from https://download.agora.io/sdk/release/Agora_Native_SDK_for_Windows_v3_2_0_FULL.zip
    unzip the SDK onto C:/Agora_video_call_test/video_call/sdk/libs, create the directory if it doesn't exist.
-   2. Integrate the SDK, go to the project 
+   2. Integrate the SDK, go to the project properties setting, change "Additional include dirtectories" and "Additional Library Dirtecories" as shown below.
+![Change include file directory](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/include_dir.png)
+
+And ![Change library directory](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/lib_dir.png)
+
+## Implement Video Call Functionality
 
