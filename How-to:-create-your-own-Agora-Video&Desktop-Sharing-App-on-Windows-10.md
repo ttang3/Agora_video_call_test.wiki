@@ -16,9 +16,9 @@ You can find [My Demo App](https://github.com/ttang3/Agora_video_call_test/blob/
 
 ## Overview
 1. [Set Up New Project](#SetUpNewProject)
-2. Download Agora Video Windows SDK(#download)
-3. Implement Video&Desktop Sharing Call Functionality(#implement)
-4. Build and Test(#build)
+2. [Download Agora Video Windows SDK](#download)
+3. ]Implement Video&Desktop Sharing Call Functionality](#implement)
+4. ]Build and Test](#build)
 
 ## Set Up New Project <a name="SetUpNewProject"></a>
 To start, let’s open Visual Studio 2019 and create a new blank project.
