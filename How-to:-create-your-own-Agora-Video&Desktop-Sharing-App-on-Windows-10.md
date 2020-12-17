@@ -16,9 +16,9 @@ You can find [My Demo App](https://github.com/ttang3/Agora_video_call_test/blob/
 
 ## Overview
 1. [Set Up New Project](#SetUpNewProject)
-2. Download Agora Video Windows SDK
-3. Implement Video&Desktop Sharing Call Functionality
-4. Build and Test
+2. Download Agora Video Windows SDK(#download)
+3. Implement Video&Desktop Sharing Call Functionality(#implement)
+4. Build and Test(#build)
 
 ## Set Up New Project <a name="SetUpNewProject"></a>
 To start, let’s open Visual Studio 2019 and create a new blank project.
@@ -28,7 +28,7 @@ To start, let’s open Visual Studio 2019 and create a new blank project.
 3. Following instructions, click finish.
 Assuming your project is created under C:/Agora_video_call_test/video_call
 
-## Download Agora Video Windows SDK
+## Download Agora Video Windows SDK  <a name="download"></a>
    1. Download Agora Video Windows SDK from https://download.agora.io/sdk/release/Agora_Native_SDK_for_Windows_v3_2_0_FULL.zip
    unzip the SDK onto C:/Agora_video_call_test/video_call/sdk/libs, create the directory if it doesn't exist.
    2. Integrate the SDK, go to the project properties setting, change "Additional include dirtectories" and "Additional Library Dirtecories" as shown below.
@@ -36,7 +36,7 @@ Assuming your project is created under C:/Agora_video_call_test/video_call
 
 And ![Change library directory](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/lib_dir.png)
 
-## Implement Video&Desktop Sharing Call Functionality
+## Implement Video&Desktop Sharing Call Functionality <a name="implement"></a>
 ### Draw UI 
 
 ![UI](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/ui.png)
@@ -204,7 +204,7 @@ BOOL CAgoraRESTCall::AgoraRESTPing()
 	return true;
 }
 ```
-## Build and Test
+## Build and Test  <a name="build"></a>
 1. Click build in VS 2019
 2. in X64 or x86 folder, click to run the EXE.
 
