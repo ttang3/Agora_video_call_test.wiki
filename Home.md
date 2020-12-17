@@ -17,9 +17,8 @@ You can find [My Demo App](https://github.com/ttang3/Agora_video_call_test/blob/
 ## Overview
 1. [Set Up New Project](#SetUpNewProject)
 2. Download Agora Video Windows SDK
-3. Implement Video Call Functionality
-4. Implement Video Device Check Functionality
-5. Implement Desktop Sharing Functionality
+3. Implement Video&Desktop Sharing Call Functionality
+4. Build and Test
 
 ## Set Up New Project <a name="SetUpNewProject"></a>
 To start, let’s open Visual Studio 2019 and create a new blank project.
@@ -37,5 +36,186 @@ Assuming your project is created under C:/Agora_video_call_test/video_call
 
 And ![Change library directory](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/lib_dir.png)
 
-## Implement Video Call Functionality
+## Implement Video&Desktop Sharing Call Functionality
+### Draw UI 
 
+![UI](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/ui.png)
+    
+Following features are supported:
+1. Input Channel name, start/Join a video call.
+2. Start/Stop a Video device test (toggle button)
+3. Mute/Unmute local Audio (toggle button)
+4. Enable/disable local video (toggle button)
+5. Start/Stop Desktop Sharing (toggle button)
+6. Leave the video call
+7. Search and Ping are for custom REST API call for test purpose, to be explained later.
+
+### Handling in OnInitDialog()
+1. Initialize Agora Rtc Engine
+2. Implement RtcEngineEventHandler, which contains a number of call back functions required by Agora RTC Engine
+3. Setup local video Canvas
+
+#### Initialize Agora Rtc Engine
+```
+m_lpAgoraEngine = (IRtcEngine *)createAgoraRtcEngine(); 
+
+RtcEngineContext ctx; 
+
+ctx.eventHandler = &m_EngineEventHandler; 
+
+ctx.appId = lpAppId; 
+
+m_lpAgoraEngine->initialize(ctx);
+```
+
+lpAppId is Agora App ID, can read it from ini file, or set in the project resource file.
+What is m_EngineEventHandler? That is event handler to handle events emitted by RTC Engine. 
+
+#### Implement RtcEngineEventHandler
+```
+	virtual void onJoinChannelSuccess(const char* channel, uid_t uid, int elapsed);
+	virtual void onRejoinChannelSuccess(const char* channel, uid_t uid, int elapsed);
+	virtual void onWarning(int warn, const char* msg);
+	virtual void onError(int err, const char* msg);
+	
+	virtual void onLeaveChannel(const RtcStats& stat);
+	
+	virtual void onMediaEngineEvent(int evt);
+	
+	virtual void onFirstLocalVideoFrame(int width, int height, int elapsed);
+	virtual void onFirstRemoteVideoDecoded(uid_t uid, int width, int height, int elapsed);
+	virtual void onFirstRemoteVideoFrame(uid_t uid, int width, int height, int elapsed);
+	virtual void onUserJoined(uid_t uid, int elapsed);
+	
+void CAgoraRtcEngineEventHandler::onFirstRemoteVideoDecoded(uid_t uid, int width, int height, int elapsed)
+{
+	if (m_hMainWnd == NULL)
+		return;
+
+	LPAGE_FIRST_REMOTE_VIDEO_DECODED lpData = new AGE_FIRST_REMOTE_VIDEO_DECODED;
+
+	lpData->uid = uid;
+	lpData->width = width;
+	lpData->height = height;
+	lpData->elapsed = elapsed;
+
+        // Send message to dialog window
+	::PostMessage(m_hMainWnd, WM_MSGID(EID_FIRST_REMOTE_VIDEO_DECODED), (WPARAM)lpData, 0);
+}
+
+LRESULT CAgoraVideoCallTestDlg::OnFirstRemoteVideoDecoded(WPARAM wParam, LPARAM lParam)
+{
+	LPAGE_FIRST_REMOTE_VIDEO_DECODED lpData = (LPAGE_FIRST_REMOTE_VIDEO_DECODED)wParam;
+
+	VideoCanvas vc;
+
+	vc.renderMode = RENDER_MODE_FIT;
+	vc.uid = lpData->uid;
+	vc.view = m_wndRemote.GetSafeHwnd();
+        
+        // After receiving message sent from the event handler, call RTC engine to set up wnd to show remote Video.
+	m_lpAgoraRtcEngine->GetEngine()->setupRemoteVideo(vc);
+
+	delete lpData;
+
+	return 0;
+}
+
+```
+
+#### Setup local video Canvas
+
+```
+
+VideoCanvas vc;
+
+vc.uid = 0;
+vc.view = m_wndLocal.GetSafeHwnd();
+vc.renderMode = RENDER_MODE_FIT;
+
+m_lpAgoraRtcEngine->GetEngine()->setupLocalVideo(vc);
+```
+### Implement button event handler OnBnClicked...()
+
+#### Join channel
+```
+if (m_useMediaToken != FALSE)
+{
+	m_lpAgoraRtcEngine->JoinChannel(m_strChannelName, 0, m_MEDIA_TOKEN);
+}
+else {
+	m_lpAgoraRtcEngine->JoinChannel(m_strChannelName, 0, _T(""));
+}
+```
+#### Mute/Unmute local audio
+```
+m_lpAgoraRtcEngine->MuteLocalAudio(TRUE)
+// m_lpAgoraRtcEngine->MuteLocalAudio(FALSE)
+```
+#### Enable/Disable Local Video
+```
+m_lpAgoraRtcEngine->MuteLocalVideo(TRUE)
+//m_lpAgoraRtcEngine->MuteLocalVideo(FALSE)
+```
+#### Leave channel
+```
+m_lpAgoraRtcEngine->LeaveChannel();
+```
+
+### Implement Video Device Check Functionality
+```
+m_VideoDeviceTestMgr = new AVideoDeviceManager(m_lpAgoraRtcEngine->GetEngine());
+ret = m_VideoDeviceTestMgr->get()->startDeviceTest(m_wndLocal.GetSafeHwnd());
+//m_VideoDeviceTestMgr->get()->stopDeviceTest();
+```
+### Implement Desktop Sharing Functionality
+```
+HWND hWnd;
+hWnd = ::GetDesktopWindow();
+
+ScreenCaptureParameters capParam;
+agora::rtc::Rectangle rcCapWnd = { 0, 0, 0, 0};
+
+ret = m_lpAgoraRtcEngine->GetEngine()->startScreenCaptureByWindowId(hWnd, rcCapWnd, capParam);
+```
+or 
+```
+ret = m_lpAgoraRtcEngine->GetEngine()->stopScreenCapture();
+```
+### Calling Custom REST APIs
+
+#### Build your own Agora test REST Service
+[How to build](https://github.com/ttang3/Agora_video_call_test/blob/main/agora_rest_test/README.md)
+
+#### Calling Custom REST APIS.
+Assuming the custom REST service is running on Windows 10 locally, then base URI is https://localhost:8889, which is set in ini file.
+The two test REST Endpoints are:
+```
+https://localhost:8889/
+https://localhost:8889/test/v1/ping
+```
+```
+BOOL CAgoraRESTCall::AgoraRESTPing()
+{
+	string result = sendRequest(_base_uri + "/test/v1/ping");
+	LPCSTR tmp = result.c_str();
+	MessageBoxA(NULL, tmp, "ping_result", MB_OK);
+        // Or parse the Json response here.
+	return true;
+}
+```
+## Build and Test
+1. Click build in VS 2019
+2. in X64 or x86 folder, click to run the EXE.
+
+![EXE running](https://github.com/ttang3/Agora_video_call_test/blob/main/video_call/exe.png)
+
+copy video_call/x64/(debug/release)/agora_video_call_test.exe, agora_rtc_sdk.dll and init.ini to another Windows 10 machine, run agora_video_call_test.exe on the Windows 10 laptop, input the same "ChannelName", click "join". Both sides should see each other, click the rest buttons.
+
+Please refer to 
+
+[readme](https://github.com/ttang3/Agora_video_call_test/blob/main/README.md)
+
+## All done! 
+
+Should you have questions/concerns, please refer to [Agora Community](https://github.com/AgoraIO-Community)
