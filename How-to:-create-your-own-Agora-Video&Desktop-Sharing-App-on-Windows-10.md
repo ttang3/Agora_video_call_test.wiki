@@ -212,9 +212,7 @@ BOOL CAgoraRESTCall::AgoraRESTPing()
 
 copy video_call/x64/(debug/release)/agora_video_call_test.exe, agora_rtc_sdk.dll and init.ini to another Windows 10 machine, run agora_video_call_test.exe on the Windows 10 laptop, input the same "ChannelName", click "join". Both sides should see each other, click the rest buttons.
 
-Please refer to 
-
-[readme](https://github.com/ttang3/Agora_video_call_test/blob/main/README.md)
+Please refer to  [readme](https://github.com/ttang3/Agora_video_call_test/blob/main/README.md)
 
 ## All done! 
 
